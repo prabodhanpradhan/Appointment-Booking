@@ -1,0 +1,11 @@
+$kind: http-request
+name: 'get appointment by :id'
+method: GET
+url: '{{base_url}}/api/appointments/:id'
+order: 2000
+headers:
+  - key: Authorization
+    value: 'Bearer {{token}}'
+pathVariables:
+  - key: id
+    value: '{{appointment_id}}'

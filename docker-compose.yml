@@ -1,0 +1,81 @@
+services:
+# Node.js Backend
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: appointment-backend
+    ports:
+      - "5001:5000"
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: development
+      PORT: 5000
+      DATABASE_URL: ${DATABASE_URL}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - appointment-network
+
+  # React Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: appointment-frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    env_file:
+      - .env
+    depends_on:
+      - backend
+    networks:
+      - appointment-network
+
+  # PostgreSQL Database
+  postgres:
+    image: postgres:17
+    container_name: appointment-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: appointment_booking
+      POSTGRES_USER: appointment_user
+      POSTGRES_PASSWORD: appointment_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U appointment_user -d appointment_booking"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - appointment-network
+
+  # Adminer (phpMyAdmin-like UI for Postgres)
+  adminer:
+    image: adminer:latest
+    container_name: appointment-adminer
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - appointment-network
+
+networks:
+  appointment-network:
+
+volumes:
+  postgres_data:

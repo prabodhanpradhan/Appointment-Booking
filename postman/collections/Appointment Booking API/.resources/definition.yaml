@@ -1,0 +1,35 @@
+$kind: collection
+name: Appointment Booking API
+description: Local appointment booking backend routes
+variables:
+  - key: base_url
+    value: 'http://localhost:5001'
+  - key: token
+    value: ''
+  - key: service_id
+    value: '1'
+  - key: appointment_id
+    value: '1'
+  - key: user_email
+    value: 'demo@example.com'
+  - key: user_password
+    value: 'secret123'
+scripts:
+  - type: http:afterResponse
+    language: text/javascript
+    code: |-
+      // Keep collection variables useful across requests
+      if (pm.response.code >= 200 && pm.response.code < 300) {
+        try {
+          const body = pm.response.json();
+          if (body?.data?.token) {
+            pm.collectionVariables.set('token', body.data.token);
+          }
+          if (body?.data?.id && pm.info.requestName.toLowerCase().includes('create appointment')) {
+            pm.collectionVariables.set('appointment_id', String(body.data.id));
+          }
+          if (body?.data?.id && pm.info.requestName.toLowerCase().includes('create service')) {
+            pm.collectionVariables.set('service_id', String(body.data.id));
+          }
+        } catch (e) {}
+      }

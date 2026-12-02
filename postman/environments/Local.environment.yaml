@@ -1,0 +1,28 @@
+name: Local
+values:
+  - key: base_url
+    value: 'http://localhost:5001'
+    enabled: true
+    type: default
+    description: Backend exposed by docker compose
+  - key: token
+    value: ''
+    enabled: true
+    type: secret
+    description: Filled automatically after register/login
+  - key: service_id
+    value: '1'
+    enabled: true
+    type: default
+  - key: appointment_id
+    value: '1'
+    enabled: true
+    type: default
+  - key: user_email
+    value: 'demo@example.com'
+    enabled: true
+    type: default
+  - key: user_password
+    value: 'secret123'
+    enabled: true
+    type: secret

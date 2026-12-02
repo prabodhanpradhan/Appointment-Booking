@@ -1,0 +1,8 @@
+$kind: http-request
+name: 'get service by :id'
+method: GET
+url: '{{base_url}}/api/services/:id'
+order: 2000
+pathVariables:
+  - key: id
+    value: '{{service_id}}'

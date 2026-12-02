@@ -1,0 +1,11 @@
+$kind: http-request
+name: 'delete appointment :id'
+method: DELETE
+url: '{{base_url}}/api/appointments/:id'
+order: 5000
+headers:
+  - key: Authorization
+    value: 'Bearer {{token}}'
+pathVariables:
+  - key: id
+    value: '{{appointment_id}}'

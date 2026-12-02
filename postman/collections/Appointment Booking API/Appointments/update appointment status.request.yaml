@@ -1,0 +1,19 @@
+$kind: http-request
+name: 'update appointment :id status'
+method: PATCH
+url: '{{base_url}}/api/appointments/:id/status'
+order: 4000
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: Authorization
+    value: 'Bearer {{token}}'
+pathVariables:
+  - key: id
+    value: '{{appointment_id}}'
+body:
+  type: json
+  content: |-
+    {
+      "status": "confirmed"
+    }
